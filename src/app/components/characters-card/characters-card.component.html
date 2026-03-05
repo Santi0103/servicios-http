@@ -1,0 +1,28 @@
+<article class="character-card">
+  <header>
+    <h3>{{ character.name }}</h3>
+    <span class="status">{{ character.status }}</span>
+  </header>
+
+  <p><strong>Tipo:</strong> {{ character.type }}</p>
+  <p><strong>Idioma:</strong> {{ character.language }}</p>
+  <p><strong>Duración:</strong> {{ character.runtime }} min</p>
+  <p><strong>Estreno:</strong> {{ character.premiered }}</p>
+
+  <div class="genres">
+    <span *ngFor="let genre of character.genres">
+      {{ genre }}
+    </span>
+  </div>
+
+  <div class="summary" [innerHTML]="character.summary"></div>
+
+  <a
+    *ngIf="character.officialSite"
+    [href]="character.officialSite"
+    target="_blank"
+    class="official-link"
+  >
+    Sitio Oficial
+  </a>
+</article>
